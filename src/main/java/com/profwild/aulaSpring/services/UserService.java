@@ -9,7 +9,9 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-@Service
+@Service //armazena os serviços
+//armazena os métodos
+//provê serviçies
 public class UserService {
     @Autowired
     private UserRepository repository;

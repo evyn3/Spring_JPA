@@ -8,15 +8,19 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController
+@RestController //controlar as consultas do tipo rest
 @RequestMapping(value = "/users")
 @CrossOrigin(origins = "*")
+
+//tá relacionado com a parte web
+//controller
+//controla as requisições rest
 public class UserResource {
-    @Autowired
+    @Autowired //identifica que uma classe tem dependência direta de outra
     private UserService service;
 
-    @GetMapping
-    public ResponseEntity<List<User>> findAll() {
+    @GetMapping //
+    public ResponseEntity<List<User>> findAll() { //metodo findAll
         List<User> list = service.findAll();
         return ResponseEntity.ok().body(list);
     }

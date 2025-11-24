@@ -1,20 +1,27 @@
 package com.profwild.aulaSpring.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
-@Entity
-@Table(name = "tb_user")
-public class User implements Serializable {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+@Entity //diz que essa classe vai ser uma entidade/tabela no banco
+@Table(name = "tb_user") //dá o nome da tabela
+public class User implements Serializable { //Serializable transforma os dados em cadeias de bytes
+    @Id //diz que o id vai ser a primary key
+    @GeneratedValue(strategy = GenerationType.IDENTITY) //gera o id automaticamente
+    private Long id; //primary key
     private String Nome;
     private String email;
     private String phone;
     private String password;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "client") //relacionamenti um pra muitos
+    private List<Order> orders = new ArrayList<>();
 
     public User() {
     }
@@ -26,8 +33,6 @@ public class User implements Serializable {
         this.phone = phone;
         this.password = password;
     }
-
-
 
 
     public Long getId() {
@@ -62,6 +67,10 @@ public class User implements Serializable {
         this.password = password;
     }
 
+    public List<Order> getOrders() {
+        return orders;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -82,5 +91,17 @@ public class User implements Serializable {
 
     public void setNome(String nome) {
         Nome = nome;
+    }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "id=" + id +
+                ", Nome='" + Nome + '\'' +
+                ", email='" + email + '\'' +
+                ", phone='" + phone + '\'' +
+                ", password='" + password + '\'' +
+                ", orders=" + orders +
+                '}';
     }
 }
