@@ -3,23 +3,30 @@ package com.profwild.aulaSpring.entities;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Table(name = "tb_product")
 public class Product implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
     private String name;
     private String description;
     private Double price;
     private String imgUrl;
 
+    @ManyToMany
+    @JoinTable (name="tb_product_category", joinColumns = @JoinColumn(name="product_id"), inverseJoinColumns = @JoinColumn(name = "category_id"))
+    //o join conecta as tabelas pelo id do produto e pelo id da categoria
+    private Set<Category> categories = new HashSet<>(); //Set e HashSet para evitar repetição
+
     public Product() {
     }
 
-    public Product(int id, String name, String description, Double price, String imgUrl) {
+    public Product(Long id, String name, String description, Double price, String imgUrl) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -27,11 +34,19 @@ public class Product implements Serializable {
         this.imgUrl = imgUrl;
     }
 
-    public int getId() {
+    public Set<Category> getCategories() {
+        return categories;
+    }
+
+    public void setCategories(Set<Category> categories) {
+        this.categories = categories;
+    }
+
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
